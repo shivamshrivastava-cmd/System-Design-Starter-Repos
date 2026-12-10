@@ -40,3 +40,6 @@ Once you've fixed `contract.yaml` and written `defence-note.md`, implement the s
 curl -X PATCH http://localhost:3000/tasks/42/complete
 curl -v -X PATCH -H "X-API-Version: 1.0" http://localhost:3000/tasks/42/complete
 ```
+
+## Solution approach
+I compared the contract with the route implementation to identify the unsafe GET mutation, internal fields exposed in the response, and missing version negotiation. I repaired both representations together, using PATCH, a public response projection, and conditional deprecation signaling for v1.0.
