@@ -1,0 +1,3 @@
+- HTTP method semantics: GET mutates task state, risking unintended changes from safe-method retries or crawlers — Fixed by: PATCH — Alternative rejected: POST, because this is a partial resource update.
+- Response data minimization: Internal identifiers and scores leak implementation details — Fixed by: exposing only public task fields — Alternative rejected: hiding fields in clients, which still exposes them over the wire.
+- API versioning: No version signal forces breaking migrations — Fixed by: X-API-Version with a v1 Deprecation header — Alternative rejected: URL versioning, which duplicates route paths.
