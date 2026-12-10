@@ -33,6 +33,7 @@ app.patch('/tasks/:id/complete', (req, res) => {
   }
 
   return res.status(200).json({
+    id: task.id,
     task_ref: task.task_ref,
     title: task.title,
     assigned_user_id: task.assigned_user_id,
