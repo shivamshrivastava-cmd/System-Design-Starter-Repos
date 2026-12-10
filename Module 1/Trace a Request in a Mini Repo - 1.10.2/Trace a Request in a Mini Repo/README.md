@@ -1,0 +1,1 @@
+The request enters through the GET /reports/:id route, passes Bearer-token authentication, and reaches the handler, which fetches the report and checks ownership. The original handler also awaited access logging; that cross-cutting concern now runs in middleware after the response finishes, keeping report retrieval focused and avoiding logging latency in the client response path.
