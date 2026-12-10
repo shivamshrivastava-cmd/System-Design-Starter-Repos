@@ -42,12 +42,16 @@ paths:
               schema:
                 type: object
                 required:
+                  - id
                   - task_ref
                   - title
                   - assigned_user_id
                   - project_id
                   - completed_at
                 properties:
+                  id:
+                    type: integer
+                    description: Public task ID.
                   task_ref:
                     type: string
                     description: Public task reference.
@@ -61,6 +65,7 @@ paths:
                     type: string
                     format: date-time
               example:
+                id: 42
                 task_ref: TSK-2024-001
                 title: Fix login form validation
                 assigned_user_id: 7
